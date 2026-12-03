@@ -6,7 +6,7 @@
   "margin-right": 0,
   "spacing": 0,
   "include": [
-    "$NIRICONF/waybar/modules.jsonc"
+    "/home/vergil/niri-setup/waybar/modules.jsonc"
   ],
   "modules-left": [
     "niri/workspaces",

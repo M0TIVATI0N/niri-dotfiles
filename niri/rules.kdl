@@ -24,3 +24,19 @@ window-rule {
         on
     }
 }
+
+window-rule {
+    // Ищет окна, заголовок которых точно совпадает с "Picture-in-Picture".
+    // Большинство браузеров (Firefox, Chrome/Chromium, Zen) используют именно его.
+    // match title="^Picture-in-Picture$"
+    match title="^(Picture-in-Picture|Картинка в картинке)$"
+    // Открывать окно в плавающем режиме, не встраивая в колонки
+    open-floating true
+
+    // (Опционально) Закрепить окно в правом нижнем углу с отступом 20 пикселей
+    default-floating-position x=20 y=20 relative-to="bottom-right"
+
+    // (Опционально) Задать фиксированный размер окна при появлении
+    default-column-width { fixed 480; }
+    default-window-height { fixed 270; }
+}

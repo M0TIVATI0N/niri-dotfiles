@@ -1,15 +1,22 @@
 // Input device configuration.
 // Find the full list of options on the wiki:
 // https://github.com/YaLTeR/niri/wiki/Configuration:-Input
+
+
+// Input device configuration.
+// Find the full list of options on the wiki:
+// https://github.com/YaLTeR/niri/wiki/Configuration:-Input
 input {
     keyboard {
         xkb {
-            layout "us"
+            layout "us,ru"
+            options "grp:alt_shift_toggle, grp:alt_shift_toggle,grp:win_space_toggle"
         }
     }
     touchpad {
         tap
         natural-scroll
     }
-    focus-follows-mouse
-}
+    focus-follows-mouse max-scroll-amount="0%"
+    // focus-follows-mouse
+}	

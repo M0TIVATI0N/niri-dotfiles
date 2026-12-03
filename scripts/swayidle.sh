@@ -1,5 +1,5 @@
 #!/bin/bash
-lock="$NIRICONF/scripts/swaylock.sh"
+lock="/home/vergil/niri-setup/scripts/swaylock.sh"
 if [ ! -f $HOME/.local/state/idle-time ]; then
   # Default idle time
   echo "10 minutes" >$HOME/.local/state/idle-time

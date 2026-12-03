@@ -42,19 +42,19 @@ if [ $? -eq 1 ]; then
 fi
 
 echo "[INFO] New wallpaper: $image"
-echo "[INFO] Copying new wallpaper to $NIRICONF..."
-cp -f $image "$NIRICONF/wallpapers/workspace.${image##*.}"
-canvas_color=$(magick $NIRICONF/wallpapers/workspace.${image##*.} -crop x1+0+0 -resize 1x1 txt:- | grep -o '#[0-9A-Fa-f]\{6\}')
-workspace_cmd="swaybg -i $NIRICONF/wallpapers/workspace.${image##*.} -m $mode -c '$canvas_color'"
-sed -i "s|^spawn-sh-at-startup \"swaybg.*|spawn-sh-at-startup \"$workspace_cmd\"|" "$NIRICONF/niri/config.kdl"
+echo "[INFO] Copying new wallpaper to /home/vergil/niri-setup..."
+cp -f $image "/home/vergil/niri-setup/wallpapers/workspace.${image##*.}"
+canvas_color=$(magick /home/vergil/niri-setup/wallpapers/workspace.${image##*.} -crop x1+0+0 -resize 1x1 txt:- | grep -o '#[0-9A-Fa-f]\{6\}')
+workspace_cmd="swaybg -i /home/vergil/niri-setup/wallpapers/workspace.${image##*.} -m $mode -c '$canvas_color'"
+sed -i "s|^spawn-sh-at-startup \"swaybg.*|spawn-sh-at-startup \"$workspace_cmd\"|" "/home/vergil/niri-setup/niri/config.kdl"
 pkill swaybg
 nohup sh -c "$workspace_cmd" >/dev/null 2>&1 &
 
 echo "[INFO] Creating new overview backdrop..."
-magick "$NIRICONF/wallpapers/workspace.${image##*.}" -scale 10% -blur 0x2.5 -resize 1000% "$NIRICONF/wallpapers/backdrop.${image##*.}"
-backdrop_cmd="awww-daemon \& awww img $NIRICONF/wallpapers/backdrop.${image##*.}"
-awww img "$NIRICONF/wallpapers/backdrop.${image##*.}"
-sed -i "s|^spawn-sh-at-startup \"awww.*img.*|spawn-sh-at-startup \"$backdrop_cmd\"|" "$NIRICONF/niri/config.kdl"
+magick "/home/vergil/niri-setup/wallpapers/workspace.${image##*.}" -scale 10% -blur 0x2.5 -resize 1000% "/home/vergil/niri-setup/wallpapers/backdrop.${image##*.}"
+backdrop_cmd="awww-daemon \& awww img /home/vergil/niri-setup/wallpapers/backdrop.${image##*.}"
+awww img "/home/vergil/niri-setup/wallpapers/backdrop.${image##*.}"
+sed -i "s|^spawn-sh-at-startup \"awww.*img.*|spawn-sh-at-startup \"$backdrop_cmd\"|" "/home/vergil/niri-setup/niri/config.kdl"
 
 echo "[INFO] Done!"
 read -n 1 -s -r -p "[INFO] Press any key to finish..."
